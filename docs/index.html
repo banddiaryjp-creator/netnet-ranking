@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ネットネット指数ランキング</title>
+<style>
+body{margin:0;background:#f5f5f2;color:#1f2d3d;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:8px 0 10px;padding-bottom:12px;border-bottom:3px solid #1f2d3d;letter-spacing:.05em}
+.meta{color:#666;font-size:14px;margin:12px 0 20px}
+.box{background:#fff;border-left:5px solid #3d6fb4;border-radius:8px;padding:18px 22px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.box h2{font-size:19px;margin:0 0 10px}
+.f{background:#eef2f6;border-radius:4px;padding:9px 14px;margin:8px 0;font-size:14px}
+.b{display:inline-block;min-width:64px;text-align:center;border-radius:999px;padding:4px 12px;color:#fff;font-size:12px;font-weight:700}
+.red{background:#b03a2e}.orange{background:#d9822b}.green{background:#5aa864}.blue{background:#3d7cc9}
+.legend .b{font-size:15px;padding:7px 16px;margin:6px 8px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th{background:#22344f;color:#fff;padding:11px 8px;text-align:left;font-size:14px;position:sticky;top:0}
+td{padding:10px 8px;border-bottom:1px solid #e6e6e6}
+tr:nth-child(even) td{background:#f8f9fb}
+.rk{font-weight:700;text-align:center;width:44px}.cd{font-family:monospace;color:#444;width:56px}
+.num{text-align:right;font-variant-numeric:tabular-nums}.s{color:#555;font-size:13px}
+.sub{display:block;color:#999;font-size:11px;margin-top:2px}
+.note{color:#777;font-size:12px;line-height:1.7;margin-top:18px}
+@media(max-width:640px){.hide-sm{display:none} td.s,th.s{display:none} h1{font-size:22px}}
+</style></head><body><div class="wrap">
+<h1>ネットネット指数ランキング</h1>
+<div class="meta">基準日: 2026-12-15 / 該当銘柄: 70社（指数1.3未満） / データソース: EDINET API、Yahoo!ファイナンス（株価）</div>
+<div class="box">
+<h2>ネットネット指数とは</h2>
+<p style="font-size:14px">企業の解散価値に対する時価総額の割安度を示す指標。<b>1未満の銘柄は理論上、保有資産だけで時価総額以上の価値があり「解散価値割れ」</b>と判断される。</p>
+<div class="f">換金性の高い流動資産 ＝ 現金預金 ＋ 受取手形・売掛金 ＋ 有価証券 ＋ 投資有価証券 − 貸倒引当金</div>
+<div class="f">正味流動資産 ＝ 換金性の高い流動資産 − 負債合計 − 非支配株主持分</div>
+<div class="f">ネットネット指数 ＝ 時価総額 ÷ 正味流動資産</div>
+<div class="legend"><span class="b red">激安: &lt; 0.50（1）</span><span class="b orange">超割安: &lt; 0.66（4）</span><span class="b green">ネットネット株: &lt; 1.00（24）</span><span class="b blue">準ネットネット: &lt; 1.3（41）</span></div>
+</div>
+<table><thead><tr><th>順位</th><th>コード</th><th>銘柄名</th><th style="text-align:right">指数</th><th class="s" style="text-align:right">時価総額(億)</th><th class="s" style="text-align:right">正味流動資産(億)</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td class="rk">1</td><td class="cd">1897</td><td class="nm">金下建設株式会社<span class="sub">B/S 2026-12-31</span></td><td class="num">0.448</td><td class="num s">69.5</td><td class="num s">155.2</td><td><span class="b red">激安</span></td></tr>
+<tr><td class="rk">2</td><td class="cd">3600</td><td class="nm">株式会社フジックス<span class="sub">B/S 2027-03-31</span></td><td class="num">0.519</td><td class="num s">23.8</td><td class="num s">45.9</td><td><span class="b orange">超割安</span></td></tr>
+<tr><td class="rk">3</td><td class="cd">4102</td><td class="nm">丸尾カルシウム株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.609</td><td class="num s">31.4</td><td class="num s">51.6</td><td><span class="b orange">超割安</span></td></tr>
+<tr><td class="rk">4</td><td class="cd">2193</td><td class="nm">クックパッド株式会社<span class="sub">B/S 2026-12-31 ・IFRS</span></td><td class="num">0.649</td><td class="num s">78.4</td><td class="num s">120.8</td><td><span class="b orange">超割安</span></td></tr>
+<tr><td class="rk">5</td><td class="cd">1443</td><td class="nm">技研ホールディングス株式会社<span class="sub">B/S 2026-09-30</span></td><td class="num">0.650</td><td class="num s">37.5</td><td class="num s">57.7</td><td><span class="b orange">超割安</span></td></tr>
+<tr><td class="rk">6</td><td class="cd">3537</td><td class="nm">昭栄薬品株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.679</td><td class="num s">57.5</td><td class="num s">84.6</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">7</td><td class="cd">3892</td><td class="nm">株式会社岡山製紙<span class="sub">B/S 2026-05-31 ・単体</span></td><td class="num">0.690</td><td class="num s">72.6</td><td class="num s">105.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">8</td><td class="cd">3426</td><td class="nm">アトムリビンテック株式会社<span class="sub">B/S 2026-06-30 ・単体</span></td><td class="num">0.697</td><td class="num s">52.5</td><td class="num s">75.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">9</td><td class="cd">2055</td><td class="nm">日和産業株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.703</td><td class="num s">59.2</td><td class="num s">84.2</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">10</td><td class="cd">6964</td><td class="nm">株式会社サンコー<span class="sub">B/S 2027-03-31</span></td><td class="num">0.776</td><td class="num s">61.6</td><td class="num s">79.4</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">11</td><td class="cd">3954</td><td class="nm">昭和パックス株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.785</td><td class="num s">131.9</td><td class="num s">168.0</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">12</td><td class="cd">2795</td><td class="nm">日本プリメックス株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.789</td><td class="num s">50.0</td><td class="num s">63.4</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">13</td><td class="cd">462A</td><td class="nm">株式会社ＦＵＮＤＩＮＮＯ<span class="sub">B/S 2026-10-31</span></td><td class="num">0.800</td><td class="num s">31.5</td><td class="num s">39.4</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">14</td><td class="cd">8018</td><td class="nm">三共生興株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.801</td><td class="num s">307.2</td><td class="num s">383.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">15</td><td class="cd">7885</td><td class="nm">タカノ株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.810</td><td class="num s">142.0</td><td class="num s">175.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">16</td><td class="cd">3710</td><td class="nm">ジョルダン株式会社<span class="sub">B/S 2026-09-30</span></td><td class="num">0.822</td><td class="num s">30.1</td><td class="num s">36.7</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">17</td><td class="cd">2961</td><td class="nm">日本調理機株式会社<span class="sub">B/S 2026-09-30 ・単体</span></td><td class="num">0.848</td><td class="num s">17.2</td><td class="num s">20.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">18</td><td class="cd">2221</td><td class="nm">岩塚製菓株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.907</td><td class="num s">303.5</td><td class="num s">334.5</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">19</td><td class="cd">1788</td><td class="nm">株式会社三東工業社<span class="sub">B/S 2026-06-30</span></td><td class="num">0.924</td><td class="num s">25.2</td><td class="num s">27.3</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">20</td><td class="cd">3851</td><td class="nm">株式会社日本一ソフトウェア<span class="sub">B/S 2027-03-31</span></td><td class="num">0.942</td><td class="num s">43.0</td><td class="num s">45.7</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">21</td><td class="cd">4059</td><td class="nm">株式会社まぐまぐ<span class="sub">B/S 2026-09-30 ・単体</span></td><td class="num">0.956</td><td class="num s">8.1</td><td class="num s">8.5</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">22</td><td class="cd">4243</td><td class="nm">株式会社ニックス<span class="sub">B/S 2026-09-30</span></td><td class="num">0.956</td><td class="num s">18.6</td><td class="num s">19.5</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">23</td><td class="cd">248A</td><td class="nm">株式会社キッズスター<span class="sub">B/S 2026-12-31</span></td><td class="num">0.963</td><td class="num s">19.2</td><td class="num s">19.9</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">24</td><td class="cd">3816</td><td class="nm">株式会社大和コンピューター<span class="sub">B/S 2026-07-31</span></td><td class="num">0.973</td><td class="num s">41.1</td><td class="num s">42.2</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">25</td><td class="cd">3320</td><td class="nm">クロスプラス株式会社<span class="sub">B/S 2027-01-31</span></td><td class="num">0.980</td><td class="num s">95.5</td><td class="num s">97.4</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">26</td><td class="cd">3386</td><td class="nm">コスモ・バイオ株式会社<span class="sub">B/S 2026-12-31</span></td><td class="num">0.982</td><td class="num s">70.1</td><td class="num s">71.4</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">27</td><td class="cd">6276</td><td class="nm">シリウスビジョン株式会社<span class="sub">B/S 2026-12-31</span></td><td class="num">0.986</td><td class="num s">12.6</td><td class="num s">12.7</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">28</td><td class="cd">4629</td><td class="nm">大伸化学株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">0.987</td><td class="num s">100.0</td><td class="num s">101.2</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">29</td><td class="cd">1716</td><td class="nm">第一カッター興業株式会社<span class="sub">B/S 2026-06-30</span></td><td class="num">0.998</td><td class="num s">145.7</td><td class="num s">146.0</td><td><span class="b green">ネット</span></td></tr>
+<tr><td class="rk">30</td><td class="cd">373A</td><td class="nm">株式会社リップス<span class="sub">B/S 2026-08-31 ・単体</span></td><td class="num">1.001</td><td class="num s">33.5</td><td class="num s">33.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">31</td><td class="cd">2385</td><td class="nm">株式会社総医研ホールディングス<span class="sub">B/S 2026-06-30</span></td><td class="num">1.002</td><td class="num s">51.8</td><td class="num s">51.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">32</td><td class="cd">3396</td><td class="nm">株式会社フェリシモ<span class="sub">B/S 2027-02-28</span></td><td class="num">1.002</td><td class="num s">59.4</td><td class="num s">59.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">33</td><td class="cd">2586</td><td class="nm">株式会社フルッタフルッタ<span class="sub">B/S 2027-03-31 ・単体</span></td><td class="num">1.006</td><td class="num s">43.0</td><td class="num s">42.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">34</td><td class="cd">206A</td><td class="nm">株式会社ＰＲＩＳＭ　ＢｉｏＬａｂ<span class="sub">B/S 2026-09-30 ・単体</span></td><td class="num">1.018</td><td class="num s">20.3</td><td class="num s">20.0</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">35</td><td class="cd">3668</td><td class="nm">株式会社コロプラ<span class="sub">B/S 2026-09-30</span></td><td class="num">1.023</td><td class="num s">590.1</td><td class="num s">577.1</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">36</td><td class="cd">9932</td><td class="nm">杉本商事株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.031</td><td class="num s">217.3</td><td class="num s">210.6</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">37</td><td class="cd">6907</td><td class="nm">ジオマテック株式会社<span class="sub">B/S 2027-03-31 ・単体</span></td><td class="num">1.036</td><td class="num s">51.0</td><td class="num s">49.2</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">38</td><td class="cd">2481</td><td class="nm">株式会社タウンニュース社<span class="sub">B/S 2026-06-30 ・単体</span></td><td class="num">1.047</td><td class="num s">38.4</td><td class="num s">36.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">39</td><td class="cd">2814</td><td class="nm">佐藤食品工業株式会社<span class="sub">B/S 2027-03-31 ・単体</span></td><td class="num">1.049</td><td class="num s">152.8</td><td class="num s">145.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">40</td><td class="cd">2491</td><td class="nm">バリューコマース株式会社<span class="sub">B/S 2026-12-31 ・単体</span></td><td class="num">1.049</td><td class="num s">94.3</td><td class="num s">89.9</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">41</td><td class="cd">3639</td><td class="nm">株式会社ボルテージ<span class="sub">B/S 2026-06-30</span></td><td class="num">1.075</td><td class="num s">12.3</td><td class="num s">11.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">42</td><td class="cd">3388</td><td class="nm">明治電機工業株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.078</td><td class="num s">249.3</td><td class="num s">231.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">43</td><td class="cd">2489</td><td class="nm">株式会社アドウェイズ<span class="sub">B/S 2026-12-31</span></td><td class="num">1.078</td><td class="num s">124.3</td><td class="num s">115.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">44</td><td class="cd">2449</td><td class="nm">株式会社プラップジャパン<span class="sub">B/S 2026-08-31</span></td><td class="num">1.083</td><td class="num s">49.7</td><td class="num s">45.9</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">45</td><td class="cd">4229</td><td class="nm">群栄化学工業株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.097</td><td class="num s">272.5</td><td class="num s">248.4</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">46</td><td class="cd">7859</td><td class="nm">株式会社アルメディオ<span class="sub">B/S 2027-03-31</span></td><td class="num">1.099</td><td class="num s">51.5</td><td class="num s">46.8</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">47</td><td class="cd">6737</td><td class="nm">ＥＩＺＯ株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.107</td><td class="num s">1,128.4</td><td class="num s">1,019.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">48</td><td class="cd">7677</td><td class="nm">株式会社ヤシマキザイ<span class="sub">B/S 2027-03-31</span></td><td class="num">1.107</td><td class="num s">74.7</td><td class="num s">67.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">49</td><td class="cd">3513</td><td class="nm">イチカワ株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.108</td><td class="num s">148.1</td><td class="num s">133.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">50</td><td class="cd">3958</td><td class="nm">笹徳印刷株式会社<span class="sub">B/S 2026-06-30</span></td><td class="num">1.112</td><td class="num s">30.7</td><td class="num s">27.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">51</td><td class="cd">9996</td><td class="nm">株式会社サトー商会<span class="sub">B/S 2027-03-31</span></td><td class="num">1.113</td><td class="num s">167.1</td><td class="num s">150.2</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">52</td><td class="cd">2654</td><td class="nm">株式会社アスモ<span class="sub">B/S 2027-03-31</span></td><td class="num">1.117</td><td class="num s">49.4</td><td class="num s">44.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">53</td><td class="cd">3580</td><td class="nm">小松マテーレ株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.123</td><td class="num s">249.2</td><td class="num s">221.9</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">54</td><td class="cd">6497</td><td class="nm">株式会社ハマイ<span class="sub">B/S 2026-12-31</span></td><td class="num">1.138</td><td class="num s">93.0</td><td class="num s">81.8</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">55</td><td class="cd">3953</td><td class="nm">大村紙業株式会社<span class="sub">B/S 2027-03-31 ・単体</span></td><td class="num">1.141</td><td class="num s">28.5</td><td class="num s">25.0</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">56</td><td class="cd">3641</td><td class="nm">株式会社パピレス<span class="sub">B/S 2027-03-31</span></td><td class="num">1.142</td><td class="num s">75.9</td><td class="num s">66.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">57</td><td class="cd">3512</td><td class="nm">日本フエルト株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.156</td><td class="num s">154.3</td><td class="num s">133.5</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">58</td><td class="cd">130A</td><td class="nm">株式会社Ｖｅｒｉｔａｓ　Ｉｎ　Ｓｉｌｉｃｏ<span class="sub">B/S 2026-12-31 ・単体</span></td><td class="num">1.174</td><td class="num s">15.4</td><td class="num s">13.1</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">59</td><td class="cd">3622</td><td class="nm">ネットイヤーグループ株式会社<span class="sub">B/S 2026-09-30 ・単体</span></td><td class="num">1.196</td><td class="num s">30.0</td><td class="num s">25.1</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">60</td><td class="cd">4627</td><td class="nm">ナトコ株式会社<span class="sub">B/S 2026-10-31</span></td><td class="num">1.206</td><td class="num s">153.7</td><td class="num s">127.4</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">61</td><td class="cd">7955</td><td class="nm">クリナップ株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.209</td><td class="num s">299.7</td><td class="num s">248.0</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">62</td><td class="cd">2425</td><td class="nm">株式会社ケアサービス<span class="sub">B/S 2027-03-31 ・単体</span></td><td class="num">1.211</td><td class="num s">25.4</td><td class="num s">21.0</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">63</td><td class="cd">143A</td><td class="nm">イシン株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.223</td><td class="num s">12.3</td><td class="num s">10.0</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">64</td><td class="cd">1758</td><td class="nm">太洋基礎工業株式会社<span class="sub">B/S 2027-01-31 ・単体</span></td><td class="num">1.226</td><td class="num s">46.9</td><td class="num s">38.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">65</td><td class="cd">3672</td><td class="nm">株式会社オルトプラス<span class="sub">B/S 2026-09-30</span></td><td class="num">1.261</td><td class="num s">13.0</td><td class="num s">10.3</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">66</td><td class="cd">2408</td><td class="nm">株式会社ＫＧ情報<span class="sub">B/S 2026-12-20</span></td><td class="num">1.280</td><td class="num s">60.0</td><td class="num s">46.9</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">67</td><td class="cd">4069</td><td class="nm">株式会社ＢｌｕｅＭｅｍｅ<span class="sub">B/S 2027-03-31</span></td><td class="num">1.283</td><td class="num s">16.3</td><td class="num s">12.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">68</td><td class="cd">4076</td><td class="nm">株式会社シイエヌエス<span class="sub">B/S 2026-05-31</span></td><td class="num">1.284</td><td class="num s">51.0</td><td class="num s">39.7</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">69</td><td class="cd">3839</td><td class="nm">株式会社ＯＤＫソリューションズ<span class="sub">B/S 2027-03-31</span></td><td class="num">1.292</td><td class="num s">51.5</td><td class="num s">39.9</td><td><span class="b blue">準ネット</span></td></tr>
+<tr><td class="rk">70</td><td class="cd">4094</td><td class="nm">日本化学産業株式会社<span class="sub">B/S 2027-03-31</span></td><td class="num">1.294</td><td class="num s">403.0</td><td class="num s">311.4</td><td><span class="b blue">準ネット</span></td></tr>
+</tbody></table>
+<div class="note">
+・B/Sは各社がEDINETに提出した最新の有価証券報告書／半期報告書／四半期報告書（連結優先、なければ単体）。「B/S」はその書類の対象期間末日。<br>
+・時価総額＝直近終値 ×（発行済株式数 − 自己株式数）。株数は同じ書類の値のため、提出後の株式分割・自社株買いは反映されない。<br>
+・IFRS採用会社は「その他の金融資産（流動）」を有価証券として扱い、投資有価証券は含めない。<br>
+・対象書類 3891社 / B/S取得 3891社 / 株価取得 1471社 / 計算対象 1471社。<br>
+・<a href="netnet_all.csv">全銘柄の計算結果CSV（内訳つき）</a><br>
+・投資判断は自己責任で。数値は自動抽出のため、必ず原本で確認すること。
+</div></div></body></html>
