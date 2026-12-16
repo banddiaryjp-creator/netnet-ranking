@@ -145,6 +145,22 @@ def parse_csv_zip(blob: bytes) -> dict:
     return facts
 
 
+def recv_total(items: dict) -> float:
+    """売上債権の合計。合算科目（受取手形及び売掛金、…及び契約資産）があれば
+    内訳科目とは足さない（二重計上を防ぐ）。電子記録債権は別建てなので常に足す。"""
+    erec = {l: v for l, v in items.items() if l.startswith("ElectronicallyRecorded")}
+    rest = {l: v for l, v in items.items() if l not in erec}
+    combined = {l: v for l, v in rest.items()
+                if l.startswith("NotesAnd") or "AndContractAssets" in l
+                or "NotesReceivableAccountsReceivable" in l or l.endswith("Net")}
+    if combined:
+        base = max(combined.values())
+        # 合算科目に含まれない別建ての科目（完成工事未収入金など）は足す
+        extra = sum(v for l, v in rest.items() if l not in combined and "CompletedConstruction" in l)
+        return base + extra + sum(erec.values())
+    return sum(rest.values()) + sum(erec.values())
+
+
 def extract(facts: dict) -> dict:
     # 連結があれば連結、なければ個別
     consolidated = any(l == "Liabilities" and c.endswith("Instant") and "_" not in c
@@ -180,13 +196,10 @@ def extract(facts: dict) -> dict:
     else:
         out["cash"] = g("CashAndDeposits", "CashAndCashEquivalents")
         recv_items = {l: v for l, v in bs.items()
-                      if RECV_RE.match(l) and not RECV_EXCLUDE.search(l)}
-        combined = {l: v for l, v in recv_items.items()
-                    if l.startswith("NotesAnd") or "NotesReceivableAccountsReceivable" in l}
-        erec = {l: v for l, v in recv_items.items() if l.startswith("ElectronicallyRecorded")}
-        parts = combined if combined else {l: v for l, v in recv_items.items() if l not in erec}
-        out["recv"] = sum(parts.values()) + sum(erec.values())
-        out["recv_items"] = sorted({**parts, **erec})
+                      if RECV_RE.match(l) and not RECV_EXCLUDE.search(l)
+                      and "FromContractsWithCustomers" not in l}
+        out["recv_parts"] = recv_items
+        out["recv"] = recv_total(recv_items)
         out["sec"] = g("ShortTermInvestmentSecurities", "SecuritiesCA") or 0.0
         out["invsec"] = g("InvestmentSecurities") or 0.0
         out["allow"] = abs(g("AllowanceForDoubtfulAccountsCA") or 0.0)
@@ -231,23 +244,34 @@ def fetch_bs(doc_id: str) -> dict | None:
 def fetch_prices(codes: list[str]) -> dict:
     import yfinance as yf
     prices = {}
-    tickers = [f"{c}.T" for c in codes]
-    for i in range(0, len(tickers), 200):
-        chunk = tickers[i:i + 200]
-        try:
-            df = yf.download(chunk, period="10d", interval="1d", auto_adjust=False,
-                             progress=False, group_by="ticker", threads=True)
-        except Exception as e:  # noqa: BLE001
-            log(f"株価取得エラー: {e}")
-            continue
-        for t in chunk:
+    todo = [f"{c}.T" for c in codes]
+    for rnd in range(6):
+        missing = []
+        for i in range(0, len(todo), 60):
+            chunk = todo[i:i + 60]
             try:
-                s = df[t]["Close"].dropna() if len(chunk) > 1 else df["Close"].dropna()
+                df = yf.download(chunk, period="10d", interval="1d", auto_adjust=False,
+                                 progress=False, group_by="ticker", threads=False)
+            except Exception as e:  # noqa: BLE001
+                log(f"株価取得エラー: {str(e)[:120]}")
+                missing += chunk
+                time.sleep(30)
+                continue
+            for t in chunk:
+                try:
+                    s = df[t]["Close"].dropna() if len(chunk) > 1 else df["Close"].dropna()
+                except Exception:  # noqa: BLE001
+                    s = []
                 if len(s):
                     prices[t[:-2]] = (float(s.iloc[-1]), s.index[-1].date().isoformat())
-            except Exception:  # noqa: BLE001
-                pass
-        time.sleep(1)
+                else:
+                    missing.append(t)
+            time.sleep(4)
+        log(f"株価 {rnd+1}回目: 取得 {len(prices)} / 残り {len(missing)}")
+        if not missing or len(missing) == len(todo) and rnd > 1:
+            break
+        todo = missing
+        time.sleep(90)
     log(f"株価: {len(prices)} / {len(codes)} 銘柄")
     return prices
 
@@ -255,6 +279,19 @@ def fetch_prices(codes: list[str]) -> dict:
 # ---------------------------------------------------------------- 出力
 BADGES = [(0.50, "激安", "red"), (0.66, "超割安", "orange"),
           (1.00, "ネット", "green"), (THRESHOLD, "準ネット", "blue")]
+
+
+def bs_point(v):
+    """B/Sの時点。半期報告書の periodEnd は事業年度末なので、6か月前の月末に直す。"""
+    pe = v.get("periodEnd")
+    if not pe or v.get("docTypeCode") != "160":
+        return pe
+    d = dt.date.fromisoformat(pe)
+    y, m = d.year, d.month - 6
+    if m <= 0:
+        y, m = y - 1, m + 12
+    first_next = dt.date(y + (m == 12), m % 12 + 1, 1)
+    return (first_next - dt.timedelta(days=1)).isoformat()
 
 
 def badge(x):
@@ -319,7 +356,7 @@ tr:nth-child(even) td{{background:#f8f9fb}}
 {body}
 </tbody></table>
 <div class="note">
-・B/Sは各社がEDINETに提出した最新の有価証券報告書／半期報告書／四半期報告書（連結優先、なければ単体）。「B/S」はその書類の対象期間末日。<br>
+・B/Sは各社がEDINETに提出した最新の有価証券報告書／半期報告書／四半期報告書（連結優先、なければ単体）。「B/S」は貸借対照表の時点（半期報告書は中間期末）。<br>
 ・時価総額＝直近終値 ×（発行済株式数 − 自己株式数）。株数は同じ書類の値のため、提出後の株式分割・自社株買いは反映されない。<br>
 ・IFRS採用会社は「その他の金融資産（流動）」を有価証券として扱い、投資有価証券は含めない。<br>
 ・対象書類 {stats['docs']}社 / B/S取得 {stats['bs']}社 / 株価取得 {stats['price']}社 / 計算対象 {stats['calc']}社。<br>
@@ -352,6 +389,10 @@ def main():
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
 
     cache = load_json(BS_CACHE_FILE, {})
+    # 旧形式（recv_parts なし）で内訳が複数あるものは取り直す
+    for k in [k for k, b in cache.items() if "recv_parts" not in b and len(b.get("recv_items") or []) > 1
+              and any(x in i for i in b["recv_items"] for x in ("AndContractAssets", "FromContracts", "Net"))]:
+        del cache[k]
     latest = state["latest"]
     todo = [v["docID"] for v in latest.values() if v["docID"] not in cache]
     log(f"B/S 未取得: {len(todo)} 件")
@@ -396,6 +437,8 @@ def main():
         if not b.get("issued"):
             skipped["shares"] += 1
             continue
+        recv = recv_total(b["recv_parts"]) if "recv_parts" in b else b["recv"]
+        b = {**b, "recv": recv}
         liquid = b["cash"] + b["recv"] + b["sec"] + b["invsec"] - b["allow"]
         nn = liquid - b["liab"] - b["nci"]
         shares = b["issued"] - (b.get("treasury") or 0)
@@ -407,7 +450,7 @@ def main():
             continue
         rows.append({"code": code, "name": v["filerName"], "index": mcap / nn,
                      "mcap": mcap, "nn": nn, "price": price, "price_date": pdate,
-                     "bs_date": v.get("periodEnd"), "doc": v["docTypeCode"],
+                     "bs_date": bs_point(v), "doc": v["docTypeCode"],
                      "docID": v["docID"], "ifrs": b.get("ifrs"),
                      "consolidated": b.get("consolidated"), **{k: b.get(k) for k in (
                          "cash", "recv", "sec", "invsec", "allow", "liab", "nci",
