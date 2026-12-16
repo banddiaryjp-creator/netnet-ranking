@@ -38,7 +38,7 @@ jobs:
           git diff --cached --quiet || git commit -m "update data $(date -u +%F)"
           git push
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       - id: deploy

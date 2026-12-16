@@ -116,7 +116,8 @@ def update_doclist(state: dict) -> dict:
 # ---------------------------------------------------------------- XBRL CSV 解析
 CTX_BS = re.compile(r"^(?!Prior)(?!FilingDate)[A-Za-z]*Instant(_NonConsolidatedMember)?$")
 RECV_RE = re.compile(r"^(Notes|Accounts|ElectronicallyRecorded).*(Receivable|MonetaryClaimsOperating)")
-RECV_EXCLUDE = re.compile(r"Allowance|NCA|Noncurrent|Long|Affiliat|Subsidiar|Lease|Installment|Other|Due|Investment")
+RECV_EXCLUDE = re.compile(r"Allowance|NCA|Noncurrent|Long|Affiliat|Subsidiar|Lease|Installment|Due|Investment"
+                          r"|ReceivableOther|^Other")
 
 
 def parse_csv_zip(blob: bytes) -> dict:
@@ -184,7 +185,7 @@ def extract(facts: dict) -> dict:
         return None
 
     ifrs = "LiabilitiesIFRS" in bs and "Liabilities" not in bs
-    out = {"consolidated": consolidated, "ifrs": ifrs}
+    out = {"consolidated": consolidated, "ifrs": ifrs, "v2": True}
     if ifrs:
         out["cash"] = g("CashAndCashEquivalentsIFRS")
         out["recv"] = g("TradeAndOtherReceivablesCAIFRS") or 0.0
@@ -392,6 +393,9 @@ def main():
     # 旧形式（recv_parts なし）で内訳が複数あるものは取り直す
     for k in [k for k, b in cache.items() if "recv_parts" not in b and len(b.get("recv_items") or []) > 1
               and any(x in i for i in b["recv_items"] for x in ("AndContractAssets", "FromContracts", "Net"))]:
+        del cache[k]
+    # 売上債権ゼロ（日本基準）は科目の取りこぼしの可能性があるので v2 の抽出で一度だけ取り直す
+    for k in [k for k, b in cache.items() if not b.get("ifrs") and not b.get("recv") and not b.get("v2")]:
         del cache[k]
     latest = state["latest"]
     todo = [v["docID"] for v in latest.values() if v["docID"] not in cache]
