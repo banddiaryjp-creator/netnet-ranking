@@ -105,6 +105,8 @@ def update_doclist(state: dict) -> dict:
                 "periodEnd", "submitDateTime", "docDescription")}
             n += 1
         d += dt.timedelta(days=1)
+        if d.day == 1:
+            log(f"  書類一覧 {d} まで / 対象会社 {len(latest)} 社")
         time.sleep(SLEEP)
     state["last_date"] = today.isoformat()
     log(f"書類一覧: 更新 {n} 件 / 対象会社 {len(latest)} 社")
@@ -332,6 +334,19 @@ def main():
         sys.exit("EDINET_API_KEY が設定されていません")
     DATA.mkdir(exist_ok=True)
     DOCS.mkdir(exist_ok=True)
+
+    # キーの確認（失敗したら即終了）
+    chk = session.get(f"{API}/documents.json",
+                      params={"date": dt.date.today().isoformat(), "type": 2, "Subscription-Key": KEY},
+                      timeout=60)
+    body = chk.text[:300]
+    log(f"キー確認: HTTP {chk.status_code} {body[:200]}")
+    try:
+        st = chk.json().get("metadata", {}).get("status") or chk.json().get("StatusCode")
+    except ValueError:
+        st = None
+    if chk.status_code != 200 or str(st) not in ("200", "None"):
+        sys.exit("EDINET APIキーが使えません（上の応答を確認）")
 
     state = update_doclist(load_json(STATE_FILE, {}))
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
